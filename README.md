@@ -37,7 +37,7 @@
                          │ HTTP POST /custom/ask
                          ▼
 ┌─────────────────────────────────────────────────────────────┐
-│  BACKEND (FastAPI) - Port 8002                              │
+│  BACKEND (FastAPI) - Port 8000                              │
 │  ┌────────────────────────────────────────────────────────┐ │
 │  │  LangGraph ReAct Agent (GPT-4o-mini)                   │ │
 │  │  • 13 MCP Tools                                        │ │
@@ -128,8 +128,8 @@ npm run dev
 5. **Acceder a la aplicación**
 
 - **Frontend**: http://localhost:3001
-- **Backend API**: http://localhost:8002
-- **API Docs**: http://localhost:8002/docs
+- **Backend API**: http://localhost:8000
+- **API Docs**: http://localhost:8000/docs
 - **CTS Service**: http://localhost:8004
 
 ---
@@ -297,4 +297,9 @@ Este proyecto está bajo la Licencia MIT - ver el archivo [LICENSE](LICENSE) par
 Si tienes preguntas o sugerencias, abre un Issue o contáctame directamente.
 
 **¡Contribuciones son bienvenidas!** 🎉
+
+
+
+
+
 

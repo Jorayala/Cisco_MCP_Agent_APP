@@ -166,3 +166,13 @@ print("\n" + "="*70)
 print("FIN DEL DIAGNÓSTICO")
 print("="*70)
 
+
+
+
+
+
+
+
+
+
+

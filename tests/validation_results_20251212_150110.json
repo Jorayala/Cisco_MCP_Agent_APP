@@ -1,0 +1,64 @@
+{
+  "timestamp": "2025-12-12T15:01:10.659049",
+  "backend_url": "http://localhost:8001",
+  "cts_service_url": "http://localhost:8004",
+  "tests": {
+    "rag_quality": {
+      "total_tests": 5,
+      "passed": 0,
+      "failed": 5,
+      "details": [],
+      "avg_response_time_ms": 0.0,
+      "keyword_hit_rate": 0,
+      "pass_rate": 0.0
+    },
+    "tool_selection": {
+      "total_tests": 8,
+      "correct_selections": 0,
+      "incorrect_selections": 8,
+      "details": [],
+      "accuracy_by_category": {},
+      "overall_accuracy": 0.0
+    },
+    "forecast_service": {
+      "service_available": true,
+      "tests_run": 2,
+      "tests_passed": 2,
+      "details": [
+        {
+          "resource_type": "cpu",
+          "horizon_hours": 2,
+          "predictions_generated": 24,
+          "has_quantiles": true,
+          "inference_time_ms": 64.0,
+          "model_version": "cts-simplified-1.0"
+        },
+        {
+          "resource_type": "memory",
+          "horizon_hours": 2,
+          "predictions_generated": 24,
+          "has_quantiles": true,
+          "inference_time_ms": 3.0,
+          "model_version": "cts-simplified-1.0"
+        }
+      ],
+      "avg_inference_time_ms": 33.0,
+      "pass_rate": 100.0
+    },
+    "response_times": {
+      "tests_run": 4,
+      "latencies": {},
+      "avg_latency_ms": 0,
+      "p50_latency_ms": 0,
+      "p95_latency_ms": 0,
+      "details": []
+    }
+  },
+  "summary": {
+    "rag_pass_rate": 0.0,
+    "rag_keyword_hit_rate": 0,
+    "tool_selection_accuracy": 0.0,
+    "forecast_pass_rate": 100.0,
+    "avg_response_time_ms": 0
+  }
+}

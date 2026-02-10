@@ -717,7 +717,7 @@ def get_forecaster():
 ```
 PASO 1: Frontend → Backend
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-POST http://localhost:8001/custom/ask
+POST http://localhost:8000/custom/ask
 Body: {
   "question": "Predice el CPU para las próximas 2 horas",
   "thread_id": "thread-xyz123"
@@ -1141,7 +1141,109 @@ TOTAL: ~4450ms ≈ 4.5 segundos
 
 ---
 
+## 6. Sistema RAG (Retrieval-Augmented Generation)
+
+### Arquitectura del RAG Service
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│  RAG SERVICE (Port 8001) - rag_server_grupo40.py                    │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                      │
+│  ┌─────────────────────────────────────────────────────────────┐   │
+│  │  DOCUMENT LOADING                                            │   │
+│  │  📂 ./data/                                                  │   │
+│  │  • intersight_authentication.md                              │   │
+│  │  • intersight_api_reference_overview.md                      │   │
+│  │  • intersight_overview.md                                    │   │
+│  │  • intersight_supported_metrics_overview.md                  │   │
+│  │  • intersight_query_syntax.md                                │   │
+│  │  Total: 5 documentos                                         │   │
+│  └──────────────────────────────┬──────────────────────────────┘   │
+│                                  │                                   │
+│                                  ▼                                   │
+│  ┌─────────────────────────────────────────────────────────────┐   │
+│  │  TEXT SPLITTING                                              │   │
+│  │  RecursiveCharacterTextSplitter                              │   │
+│  │  • chunk_size: 500                                           │   │
+│  │  • chunk_overlap: 50                                         │   │
+│  │  → 135 chunks                                                │   │
+│  └──────────────────────────────┬──────────────────────────────┘   │
+│                                  │                                   │
+│                                  ▼                                   │
+│  ┌─────────────────────────────────────────────────────────────┐   │
+│  │  EMBEDDINGS                                                  │   │
+│  │  HuggingFaceEmbeddings                                       │   │
+│  │  • model: sentence-transformers/all-MiniLM-L6-v2             │   │
+│  │  • dimensions: 384                                           │   │
+│  │  • Local execution (no API cost)                             │   │
+│  └──────────────────────────────┬──────────────────────────────┘   │
+│                                  │                                   │
+│                                  ▼                                   │
+│  ┌─────────────────────────────────────────────────────────────┐   │
+│  │  VECTOR STORE                                                │   │
+│  │  ChromaDB                                                    │   │
+│  │  • collection: intersight_docs_grupo40                       │   │
+│  │  • In-memory                                                 │   │
+│  └──────────────────────────────┬──────────────────────────────┘   │
+│                                  │                                   │
+│                                  ▼                                   │
+│  ┌─────────────────────────────────────────────────────────────┐   │
+│  │  RAG CHAIN                                                   │   │
+│  │  retriever → prompt → GPT-4o-mini → response                 │   │
+│  │  • k=4 documentos recuperados                                │   │
+│  └─────────────────────────────────────────────────────────────┘   │
+│                                                                      │
+└─────────────────────────────────────────────────────────────────────┘
+```
+
+### Configuración de Puertos
+
+| Servicio | Puerto | Descripción |
+|----------|--------|-------------|
+| Frontend | 3001 | React application |
+| Backend | 8000 | FastAPI main application |
+| **RAG Service** | **8001** | rag_server_grupo40.py |
+| CTS Service | 8004 | Forecasting service |
+
+### Variable de Entorno
+
+```bash
+# En .env del backend
+RAG_SERVER_URL=http://localhost:8001
+```
+
+### Flujo de Consulta RAG
+
+```
+Usuario: "¿Cómo funciona la autenticación de Intersight?"
+    │
+    ▼
+LangGraph Agent → tool_call: ask_rag("How does Intersight authentication work?")
+    │
+    ▼
+MCP Server → HTTP POST http://localhost:8001/ask_rag
+    │
+    ▼
+RAG Service:
+1. Query embedding (all-MiniLM-L6-v2)
+2. Similarity search in ChromaDB (k=4)
+3. Retrieved documents + question → GPT-4o-mini
+4. Generated answer
+    │
+    ▼
+Response: "Intersight uses RSA-SHA256 or ECDSA-SHA256 signatures..."
+```
+
+---
+
 **Archivo**: `DOCUMENTACION_TECNICA_SISTEMA.md` (Parte 2)  
 **Autor**: Grupo 40 - Master AI  
-**Fecha**: 28 de noviembre de 2025
+**Fecha**: 28 de noviembre de 2025  
+**Actualizado**: Diciembre 2024 (RAG Service configuración)
+
+
+
+
+
 

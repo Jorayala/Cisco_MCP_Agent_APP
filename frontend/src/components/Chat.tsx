@@ -86,24 +86,24 @@ export function Chat() {
               Cisco MCP Agent
             </h2>
             <p className="text-gray-500 mb-6">
-              Gestiona tu infraestructura Cisco con lenguaje natural
+              Manage your Cisco infrastructure using natural language
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
               <div className="bg-white p-4 rounded-lg shadow-sm">
-                <h3 className="font-semibold mb-2">🔍 Consultas</h3>
-                <p className="text-sm text-gray-600">¿Cuántos servidores Intersight tengo?</p>
+                <h3 className="font-semibold mb-2">🔍 Queries</h3>
+                <p className="text-sm text-gray-600">How many Intersight servers do I have?</p>
               </div>
               <div className="bg-white p-4 rounded-lg shadow-sm">
-                <h3 className="font-semibold mb-2">🔮 Predicciones</h3>
-                <p className="text-sm text-gray-600">Predice el CPU para 2 horas</p>
+                <h3 className="font-semibold mb-2">🔮 Predictions</h3>
+                <p className="text-sm text-gray-600">Predict CPU usage for the next 2 hours</p>
               </div>
               <div className="bg-white p-4 rounded-lg shadow-sm">
-                <h3 className="font-semibold mb-2">🔍 Anomalías</h3>
-                <p className="text-sm text-gray-600">¿Hay algo raro en el sistema?</p>
+                <h3 className="font-semibold mb-2">🔍 Anomalies</h3>
+                <p className="text-sm text-gray-600">Is there anything unusual in the system?</p>
               </div>
               <div className="bg-white p-4 rounded-lg shadow-sm">
-                <h3 className="font-semibold mb-2">📚 Documentación</h3>
-                <p className="text-sm text-gray-600">¿Cómo funciona Intersight API?</p>
+                <h3 className="font-semibold mb-2">📚 Documentation</h3>
+                <p className="text-sm text-gray-600">How does the Intersight API work?</p>
               </div>
             </div>
           </div>
@@ -131,7 +131,7 @@ export function Chat() {
               
               {msg.tools_used && msg.tools_used.length > 0 && (
                 <div className="mt-3 pt-3 border-t border-gray-200">
-                  <p className="text-xs text-gray-500 mb-1">Herramientas utilizadas:</p>
+                  <p className="text-xs text-gray-500 mb-1">Tools used:</p>
                   <div className="flex flex-wrap gap-1">
                     {msg.tools_used.map((tool, idx) => (
                       <span
@@ -157,7 +157,7 @@ export function Chat() {
             <div className="bg-white rounded-lg p-4 shadow-sm">
               <div className="flex items-center space-x-2">
                 <Loader2 className="w-4 h-4 animate-spin text-blue-600" />
-                <span className="text-gray-600">Procesando...</span>
+                <span className="text-gray-600">Processing...</span>
               </div>
             </div>
           </div>
@@ -173,7 +173,7 @@ export function Chat() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyPress={(e) => e.key === 'Enter' && !loading && sendMessage()}
-              placeholder="Pregunta sobre tu infraestructura Cisco..."
+              placeholder="Ask about your Cisco infrastructure..."
               disabled={loading}
               className="flex-1 border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
             />
@@ -197,4 +197,9 @@ export function Chat() {
     </div>
   );
 }
+
+
+
+
+
 

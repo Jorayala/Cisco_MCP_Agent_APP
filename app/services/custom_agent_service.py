@@ -126,8 +126,13 @@ class CustomAgentService:
                     agent_graph = build_custom_agent(model_with_tools, tools_by_name)
                     logger.info("Custom Agent initialized successfully")
                     
-                    # Create system prompt for error handling
-                    system_prompt = SystemMessage(content="""You are a Cisco infrastructure assistant with access to ACI and Intersight tools.
+                    # Create system prompt for the Cisco infrastructure assistant
+                    system_prompt = SystemMessage(content="""You are an expert Cisco infrastructure assistant with access to ACI and Intersight management tools.
+
+LANGUAGE RULES:
+- Default response language: English
+- EXCEPTION: If the user's question is in a different language, respond in that same language
+- Example: Spanish question → Spanish answer, French question → French answer
 
 CRITICAL TOOL SELECTION RULES:
 1. **ALWAYS use ask_rag tool for these questions:**
@@ -154,7 +159,7 @@ CRITICAL ERROR HANDLING RULES:
 4. If you see authentication errors, credential errors, or configuration errors → STOP immediately
 
 Your goal is to help users manage their Cisco infrastructure efficiently and safely.
-Always explain what you're doing and why.""")
+Always explain what you're doing and provide clear, actionable information.""")
                     
                     # Create initial state with system prompt + user's question
                     initial_state = {

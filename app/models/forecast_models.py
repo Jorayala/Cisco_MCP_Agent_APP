@@ -106,3 +106,13 @@ class DashboardStats(BaseModel):
     avg_prediction_accuracy: Optional[float]
     last_forecast_time: Optional[datetime]
 
+
+
+
+
+
+
+
+
+
+

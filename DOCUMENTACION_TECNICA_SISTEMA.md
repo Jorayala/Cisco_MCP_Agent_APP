@@ -64,7 +64,7 @@
                               │ HTTP POST /custom/ask
                               ▼
 ┌────────────────────────────────────────────────────────────────────┐
-│  BACKEND (Port 8001)                                               │
+│  BACKEND (Port 8000)                                               │
 │  ┌──────────────────────────────────────────────────────────────┐ │
 │  │  FASTAPI APPLICATION                                         │ │
 │  │  ┌────────────┐    ┌───────────────┐    ┌────────────────┐ │ │
@@ -122,7 +122,7 @@
 │  │  │  • detect_anomaly_mcp()              │            │  │  │
 │  │  │                                       │            │  │  │
 │  │  │  DOCUMENTATION (1 tool):             │            │  │  │
-│  │  │  • ask_rag()                          │            │  │  │
+│  │  │  • ask_rag() ◀─── RAG Service (8001) │            │  │  │
 │  │  └────────────────────────────────────┼─┼────────────┘  │  │
 │  └─────────────────────────────────────────┼────────────────┘  │
 │                                             │                   │
@@ -161,6 +161,18 @@
 └─────────────────────────────┬──────────────────────────────────┘
                               │ HTTP (Docker network)
                               ▼
+┌────────────────────────────────────────────────────────────────────┐
+│  RAG SERVICE (Port 8001) - rag_server_grupo40.py                  │
+│  ┌──────────────────────────────────────────────────────────────┐ │
+│  │  Retrieval-Augmented Generation Service                     │ │
+│  │  • Embeddings: HuggingFace all-MiniLM-L6-v2 (local)         │ │
+│  │  • Vector Store: ChromaDB (135 chunks)                      │ │
+│  │  • LLM: GPT-4o-mini                                          │ │
+│  │  • Documents: 5 Intersight markdown files                   │ │
+│  └──────────────────────────────────────────────────────────────┘ │
+└────────────────────────────────────────────────────────────────────┘
+                             │ HTTP
+                             ▼
 ┌────────────────────────────────────────────────────────────────────┐
 │  CTS MODEL SERVICE (Port 8004) - Python 3.11                      │
 │  ┌──────────────────────────────────────────────────────────────┐ │
@@ -339,7 +351,7 @@ async def health():
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8001)
+    uvicorn.run(app, host="0.0.0.0", port=8000)
 ```
 
 ---
@@ -1336,5 +1348,28 @@ async def get_resource_history(
 
 ---
 
-Continúo en el siguiente mensaje con el código del CTS Service y más detalles...
+## Configuración de Puertos
+
+| Servicio | Puerto | Descripción |
+|----------|--------|-------------|
+| Frontend | 3001 | React application |
+| Backend | 8000 | FastAPI main application |
+| RAG Service | 8001 | rag_server_grupo40.py |
+| CTS Service | 8004 | Forecasting service (Docker) |
+
+---
+
+**Archivo**: `DOCUMENTACION_TECNICA_SISTEMA.md`  
+**Autor**: Grupo 40 - Master AI  
+**Fecha**: Noviembre 2025  
+**Actualizado**: Diciembre 2024 (RAG Service puerto 8001)
+
+---
+
+Continúa en **DOCUMENTACION_TECNICA_SISTEMA_PARTE2.md** con el código del CTS Service y más detalles...
+
+
+
+
+
 

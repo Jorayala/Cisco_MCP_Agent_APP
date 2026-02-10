@@ -206,3 +206,13 @@ Solo falta que el API Key en Intersight esté correctamente configurado.
 - A) Restaurar RSA antiguas (funciona ya, 18 servidores)
 - B) Regenerar API Key EC (para tener 29 servidores)
 
+
+
+
+
+
+
+
+
+
+

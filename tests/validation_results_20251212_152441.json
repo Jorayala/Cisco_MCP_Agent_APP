@@ -1,0 +1,289 @@
+{
+  "timestamp": "2025-12-12T15:20:19.924240",
+  "backend_url": "http://localhost:8000",
+  "cts_service_url": "http://localhost:8004",
+  "tests": {
+    "rag_quality": {
+      "total_tests": 5,
+      "passed": 4,
+      "failed": 1,
+      "details": [
+        {
+          "query": "What is a server profile in Intersight?",
+          "category": "concept",
+          "passed": true,
+          "score": 0.75,
+          "keywords_found": [
+            "server",
+            "profile",
+            "configuration"
+          ],
+          "keywords_expected": [
+            "server",
+            "profile",
+            "configuration",
+            "policy"
+          ],
+          "response_time_ms": 9284.0,
+          "tools_used": [
+            "ask_rag"
+          ]
+        },
+        {
+          "query": "How does authentication work in Intersight API?",
+          "category": "technical",
+          "passed": true,
+          "score": 1.0,
+          "keywords_found": [
+            "api",
+            "key",
+            "signature",
+            "authentication"
+          ],
+          "keywords_expected": [
+            "api",
+            "key",
+            "signature",
+            "authentication"
+          ],
+          "response_time_ms": 13424.0,
+          "tools_used": [
+            "ask_rag"
+          ]
+        },
+        {
+          "query": "What is an EPG in ACI?",
+          "category": "concept",
+          "passed": true,
+          "score": 1.0,
+          "keywords_found": [
+            "endpoint",
+            "group",
+            "policy",
+            "network"
+          ],
+          "keywords_expected": [
+            "endpoint",
+            "group",
+            "policy",
+            "network"
+          ],
+          "response_time_ms": 13464.0,
+          "tools_used": [
+            "ask_rag"
+          ]
+        },
+        {
+          "query": "How to create a tenant in ACI?",
+          "category": "how-to",
+          "passed": true,
+          "score": 1.0,
+          "keywords_found": [
+            "tenant",
+            "create",
+            "api",
+            "policy"
+          ],
+          "keywords_expected": [
+            "tenant",
+            "create",
+            "api",
+            "policy"
+          ],
+          "response_time_ms": 7228.0,
+          "tools_used": [
+            "ask_rag"
+          ]
+        },
+        {
+          "query": "What is the MCP protocol?",
+          "category": "concept",
+          "passed": false,
+          "score": 0.25,
+          "keywords_found": [
+            "protocol"
+          ],
+          "keywords_expected": [
+            "model",
+            "context",
+            "protocol",
+            "tool"
+          ],
+          "response_time_ms": 4689.0,
+          "tools_used": [
+            "ask_rag"
+          ]
+        }
+      ],
+      "avg_response_time_ms": 9618.0,
+      "keyword_hit_rate": 80.0,
+      "pass_rate": 80.0
+    },
+    "tool_selection": {
+      "total_tests": 8,
+      "correct_selections": 8,
+      "incorrect_selections": 0,
+      "details": [
+        {
+          "query": "How many servers are in Intersight?",
+          "category": "status",
+          "expected_tool": "get_intersight_servers",
+          "tools_used": [
+            "get_intersight_servers"
+          ],
+          "correct": true,
+          "response_time_ms": 16232.0
+        },
+        {
+          "query": "Show me the alarms",
+          "category": "status",
+          "expected_tool": "get_intersight_alarms",
+          "tools_used": [
+            "get_intersight_alarms"
+          ],
+          "correct": true,
+          "response_time_ms": 18071.0
+        },
+        {
+          "query": "What is the ACI health score?",
+          "category": "status",
+          "expected_tool": "get_aci_health_score",
+          "tools_used": [
+            "get_aci_health_score"
+          ],
+          "correct": true,
+          "response_time_ms": 33772.0
+        },
+        {
+          "query": "Predict CPU for next 2 hours",
+          "category": "prediction",
+          "expected_tool": "forecast_resource_usage",
+          "tools_used": [
+            "forecast_resource_usage"
+          ],
+          "correct": true,
+          "response_time_ms": 7527.0
+        },
+        {
+          "query": "Detect anomalies in memory",
+          "category": "anomaly",
+          "expected_tool": "detect_anomaly_mcp",
+          "tools_used": [
+            "detect_anomaly_mcp"
+          ],
+          "correct": true,
+          "response_time_ms": 4899.0
+        },
+        {
+          "query": "List all tenants in ACI",
+          "category": "status",
+          "expected_tool": "get_aci_tenants",
+          "tools_used": [
+            "get_aci_tenants"
+          ],
+          "correct": true,
+          "response_time_ms": 34729.0
+        },
+        {
+          "query": "What contracts exist?",
+          "category": "status",
+          "expected_tool": "get_aci_contracts",
+          "tools_used": [
+            "get_aci_contracts"
+          ],
+          "correct": true,
+          "response_time_ms": 34101.0
+        },
+        {
+          "query": "How do I configure boot policies?",
+          "category": "documentation",
+          "expected_tool": "ask_rag",
+          "tools_used": [
+            "ask_rag"
+          ],
+          "correct": true,
+          "response_time_ms": 6063.0
+        }
+      ],
+      "accuracy_by_category": {
+        "status": 100.0,
+        "prediction": 100.0,
+        "anomaly": 100.0,
+        "documentation": 100.0
+      },
+      "overall_accuracy": 100.0
+    },
+    "forecast_service": {
+      "service_available": true,
+      "tests_run": 2,
+      "tests_passed": 2,
+      "details": [
+        {
+          "resource_type": "cpu",
+          "horizon_hours": 2,
+          "predictions_generated": 24,
+          "has_quantiles": true,
+          "inference_time_ms": 6.0,
+          "model_version": "cts-simplified-1.0"
+        },
+        {
+          "resource_type": "memory",
+          "horizon_hours": 2,
+          "predictions_generated": 24,
+          "has_quantiles": true,
+          "inference_time_ms": 3.0,
+          "model_version": "cts-simplified-1.0"
+        }
+      ],
+      "avg_inference_time_ms": 4.0,
+      "pass_rate": 100.0
+    },
+    "response_times": {
+      "tests_run": 4,
+      "latencies": {
+        "simple_status": 13862.0,
+        "forecast": 4486.0,
+        "rag": 5621.0,
+        "complex_status": 34173.0
+      },
+      "avg_latency_ms": 14535.0,
+      "p50_latency_ms": 13862.0,
+      "p95_latency_ms": 34173.0,
+      "details": [
+        {
+          "query_type": "simple_status",
+          "query": "How many servers?",
+          "latency_ms": 13862.0,
+          "status_code": 200
+        },
+        {
+          "query_type": "forecast",
+          "query": "Predict CPU for 2 hours",
+          "latency_ms": 4486.0,
+          "status_code": 200
+        },
+        {
+          "query_type": "rag",
+          "query": "What is an EPG?",
+          "latency_ms": 5621.0,
+          "status_code": 200
+        },
+        {
+          "query_type": "complex_status",
+          "query": "Show system summary",
+          "latency_ms": 34173.0,
+          "status_code": 200
+        }
+      ],
+      "min_latency_ms": 4486.0,
+      "max_latency_ms": 34173.0
+    }
+  },
+  "summary": {
+    "rag_pass_rate": 80.0,
+    "rag_keyword_hit_rate": 80.0,
+    "tool_selection_accuracy": 100.0,
+    "forecast_pass_rate": 100.0,
+    "avg_response_time_ms": 14535.0
+  }
+}

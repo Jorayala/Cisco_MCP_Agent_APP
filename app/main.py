@@ -17,7 +17,7 @@ FEATURES:
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from routers import custom_agent_router
+from routers import custom_agent_router, forecast_router
 from services.custom_agent_service import CUSTOM_AGENT_SERVICE
 from mcp_server.config import get_server_parameters
 from services.forecast_persistence import init_db
@@ -57,6 +57,7 @@ app.add_middleware(
 
 # Include routers
 app.include_router(custom_agent_router.router)
+app.include_router(forecast_router.router, prefix="/forecasts", tags=["Forecasts"])
 
 
 # Configure MCP server
